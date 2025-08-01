@@ -1,0 +1,19 @@
+RAG Pipeline Documentation
+
+This is a Retrieval-Augmented Generation (RAG) pipeline that allows users to upload documents and ask questions based on their content.
+
+Key Features:
+- Document upload and processing
+- Intelligent text chunking
+- Vector-based similarity search
+- Multiple LLM provider support
+- RESTful API with FastAPI
+
+The system can handle various document formats including PDF, DOCX, and TXT files. It processes documents by breaking them into smaller chunks and creating embeddings for efficient retrieval.
+
+When a user asks a question, the system:
+1. Searches for relevant document chunks
+2. Retrieves the most similar content
+3. Generates a contextual response using the retrieved information
+
+This enables users to get accurate answers based on their uploaded documents rather than general knowledge.

@@ -1,0 +1,585 @@
+{
+  "info": {
+    "name": "RAG Pipeline API",
+    "description": "Collection for testing the RAG Pipeline API endpoints",
+    "version": "1.0.0",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    },
+    {
+      "key": "api_prefix",
+      "value": "/api/v1",
+      "type": "string"
+    },
+    {
+      "key": "document_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "query_id",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health & Status",
+      "item": [
+        {
+          "name": "Root Endpoint",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/",
+              "host": ["{{base_url}}"],
+              "path": [""]
+            }
+          }
+        },
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/health",
+              "host": ["{{base_url}}"],
+              "path": ["health"]
+            }
+          }
+        },
+        {
+          "name": "System Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}{{api_prefix}}/status",
+              "host": ["{{base_url}}"],
+              "path": ["{{api_prefix}}", "status"]
+            }
+          }
+        },
+        {
+          "name": "System Metrics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}{{api_prefix}}/status/metrics",
+              "host": ["{{base_url}}"],
+              "path": ["{{api_prefix}}", "status", "metrics"]
+            }
+          }
+        },
+        {
+          "name": "Provider Info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}{{api_prefix}}/status/providers",
+              "host": ["{{base_url}}"],
+              "path": ["{{api_prefix}}", "status", "providers"]
+            }
+          }
+        },
+        {
+          "name": "Test Provider",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}{{api_prefix}}/status/providers/openai/test",
+              "host": ["{{base_url}}"],
+              "path": ["{{api_prefix}}", "status", "providers", "openai", "test"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Document Management",
+      "item": [
+        {
+          "name": "Upload Document",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set('document_id', response.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": []
+                },
+                {
+                  "key": "title",
+                  "value": "Sample Document",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "value": "A sample document for testing",
+                  "type": "text"
+                },
+                {
+                  "key": "metadata",
+                  "value": "{\"category\": \"test\", \"priority\": \"high\"}",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}{{api_prefix}}/documents/upload",
+              "host": ["{{base_url}}"],
+              "path": ["{{api_prefix}}", "documents", "upload"]
+            }
+          }
+        },
+        {
+          "name": "List Documents",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}{{api_prefix}}/documents?skip=0&limit=10",
+              "host": ["{{base_url}}"],
+              "path": ["{{api_prefix}}", "documents"],
+              "query": [
+                {
+                  "key": "skip",
+                  "value": "0"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Document Details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}{{api_prefix}}/documents/{{document_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["{{api_prefix}}", "documents", "{{document_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Get Document Chunks",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}{{api_prefix}}/documents/{{document_id}}/chunks?skip=0&limit=5",
+              "host": ["{{base_url}}"],
+              "path": ["{{api_prefix}}", "documents", "{{document_id}}", "chunks"],
+              "query": [
+                {
+                  "key": "skip",
+                  "value": "0"
+                },
+                {
+                  "key": "limit",
+                  "value": "5"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Reprocess Document",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}{{api_prefix}}/documents/{{document_id}}/reprocess",
+              "host": ["{{base_url}}"],
+              "path": ["{{api_prefix}}", "documents", "{{document_id}}", "reprocess"]
+            }
+          }
+        },
+        {
+          "name": "Delete Document",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}{{api_prefix}}/documents/{{document_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["{{api_prefix}}", "documents", "{{document_id}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Query System",
+      "item": [
+        {
+          "name": "Query Documents",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set('query_id', response.query_id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"What is the main topic of the document?\",\n  \"max_results\": 5,\n  \"llm_provider\": \"openai\",\n  \"temperature\": 0.7,\n  \"max_tokens\": 1000\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}{{api_prefix}}/query",
+              "host": ["{{base_url}}"],
+              "path": ["{{api_prefix}}", "query"]
+            }
+          }
+        },
+        {
+          "name": "Query with Gemini",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"Summarize the key points from the documents\",\n  \"max_results\": 3,\n  \"llm_provider\": \"gemini\",\n  \"temperature\": 0.5,\n  \"max_tokens\": 500\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}{{api_prefix}}/query",
+              "host": ["{{base_url}}"],
+              "path": ["{{api_prefix}}", "query"]
+            }
+          }
+        },
+        {
+          "name": "Get Query History",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}{{api_prefix}}/query/history?skip=0&limit=10",
+              "host": ["{{base_url}}"],
+              "path": ["{{api_prefix}}", "query", "history"],
+              "query": [
+                {
+                  "key": "skip",
+                  "value": "0"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Query Details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}{{api_prefix}}/query/{{query_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["{{api_prefix}}", "query", "{{query_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Find Similar Queries",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"What is the main topic?\",\n  \"max_results\": 5\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}{{api_prefix}}/query/similar?limit=5",
+              "host": ["{{base_url}}"],
+              "path": ["{{api_prefix}}", "query", "similar"],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "5"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Query",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}{{api_prefix}}/query/{{query_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["{{api_prefix}}", "query", "{{query_id}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Test Scenarios",
+      "item": [
+        {
+          "name": "Complete Workflow Test",
+          "item": [
+            {
+              "name": "1. Check System Health",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/health",
+                  "host": ["{{base_url}}"],
+                  "path": ["health"]
+                }
+              }
+            },
+            {
+              "name": "2. Upload Test Document",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Document uploaded successfully', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "    const response = pm.response.json();",
+                      "    pm.expect(response).to.have.property('id');",
+                      "    pm.collectionVariables.set('document_id', response.id);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "file",
+                      "type": "file",
+                      "src": []
+                    },
+                    {
+                      "key": "title",
+                      "value": "Test Document",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{base_url}}{{api_prefix}}/documents/upload",
+                  "host": ["{{base_url}}"],
+                  "path": ["{{api_prefix}}", "documents", "upload"]
+                }
+              }
+            },
+            {
+              "name": "3. Wait for Processing",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}{{api_prefix}}/documents/{{document_id}}",
+                  "host": ["{{base_url}}"],
+                  "path": ["{{api_prefix}}", "documents", "{{document_id}}"]
+                }
+              }
+            },
+            {
+              "name": "4. Query the Document",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Query processed successfully', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "    const response = pm.response.json();",
+                      "    pm.expect(response).to.have.property('response');",
+                      "    pm.expect(response).to.have.property('chunks_found');",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"query\": \"What is this document about?\",\n  \"max_results\": 3\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}{{api_prefix}}/query",
+                  "host": ["{{base_url}}"],
+                  "path": ["{{api_prefix}}", "query"]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Error Handling Tests",
+          "item": [
+            {
+              "name": "Upload Invalid File Type",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Invalid file type rejected', function () {",
+                      "    pm.response.to.have.status(400);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "file",
+                      "value": "invalid content",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{base_url}}{{api_prefix}}/documents/upload",
+                  "host": ["{{base_url}}"],
+                  "path": ["{{api_prefix}}", "documents", "upload"]
+                }
+              }
+            },
+            {
+              "name": "Query with Empty String",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Empty query rejected', function () {",
+                      "    pm.response.to.have.status(400);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"query\": \"\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}{{api_prefix}}/query",
+                  "host": ["{{base_url}}"],
+                  "path": ["{{api_prefix}}", "query"]
+                }
+              }
+            },
+            {
+              "name": "Get Non-existent Document",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Non-existent document returns 404', function () {",
+                      "    pm.response.to.have.status(404);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}{{api_prefix}}/documents/non-existent-id",
+                  "host": ["{{base_url}}"],
+                  "path": ["{{api_prefix}}", "documents", "non-existent-id"]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
